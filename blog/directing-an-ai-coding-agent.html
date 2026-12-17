@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I Learned Directing an AI Coding Agent | Krithi Kandury</title>
+  <meta name="description" content="What building two websites with an AI coding agent taught me about specific prompts, checking results and responsibility.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Krithi Kandury</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="site-nav">
+          <li><a href="../index.html" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero wrap">
+      <a class="back" href="../index.html#writing">&larr; All work</a>
+      <span class="tag">Writing</span>
+      <h1>What I Learned Directing an AI Coding Agent</h1>
+      <p class="lede">This semester I built two websites without writing the code myself. I directed an AI coding agent, checked its work, and merged its pull requests.</p>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>The setup</h2>
+        <p>This semester I built two websites with Claude Code: a data analysis site on 35,442 college-town home sales, and this portfolio. I didn't write the code. My job was to direct the agent, check its work, and merge its pull requests. The home sales site took 11 pull requests.</p>
+
+        <h2>Why I prefer working this way</h2>
+        <p>I have used pandas, SQL and Jupyter notebooks extensively in school and personal projects. I prefer working with the agent. It does most of the work, and my job becomes checking that it does what is needed and that there are no errors. It moves slow work along very fast.</p>
+
+        <h2>What surprised me</h2>
+        <p>I was surprised that it could edit my repository directly and open pull requests. That makes automating tasks very achievable.</p>
+
+        <h2>Using an agent to help, not lead</h2>
+        <p>In BADM 554, we learned a different approach: using an agent to help instead of lead. We went through each step the agent took and approved it before moving forward. We logged each step for traceability, including how I verified it and whether I chose to accept the agent's decision.</p>
+
+        <h2>What went wrong, and what caught it</h2>
+        <ul>
+          <li>My first prompt asked the agent to keep "the table" on my page, but the page had no table yet. The agent stopped and asked instead of guessing. It also caught my typo, "shale price."</li>
+          <li>Its first push failed with a 403 error. I had not installed the Claude GitHub App on my repository, so I had to install it before the agent could open a pull request.</li>
+          <li>The map on my home sales site showed an "API KEY REQUIRED" watermark on the live site. The agent's tests couldn't load map tiles, so it never saw the problem. I caught it by checking the live site, and the agent switched to OpenStreetMap.</li>
+          <li>On this portfolio, project images were stuck to the left edge on my wide screen. The agent's checks had missed this. I reported it, and the agent fixed the layout.</li>
+          <li>For accuracy, the agent wrote a separate Python script to check the site's numbers. I compared every answer before merging.</li>
+        </ul>
+
+        <h2>What I took from it</h2>
+        <p>Three lessons stand out. Be specific in prompts. Check the live result yourself, and verify the numbers. The agent is fast, but I am responsible for what ships.</p>
+        <p>Whether the agent leads or helps, a log of what it did and what I approved keeps the work traceable.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Krithi Kandury</span>
+      <a href="https://www.linkedin.com/in/krithi-kandury">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>
