@@ -196,3 +196,8 @@ Requested after review, on the same branch:
 - Also removed other details not in the notes: how each claim was checked, the claim that each rule pointed to a next step, the file-by-file reading of district data, the claim that the reports' graphs make results easy to scan, and the claim that uploads had to succeed.
 - The company name stays "LinkIt!", as in the notes. The bracketed choice in the request ([LinkIt! / Linkit!]) was not resolved.
 - Word counts after the update: triage post 312, data post 291. Both are below the 350-word minimum requested, because the notes don't contain enough material to reach it without adding content. Left as is pending the user's decision.
+
+### Decisions after review
+
+- Both posts stay at their current length. The triage post is 312 words and the data post is 291, below the 350-word minimum from the earlier request.
+- The company name is "LinkIt!", as in the notes. This confirms the bracketed choice in the earlier request.
