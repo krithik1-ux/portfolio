@@ -153,3 +153,10 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - Avicenna dashboard: the card and page use the dashboard slide. The problem statement and key insights slides are summarized in the text, not shown.
 - STAT 432 charts: the confusion matrix (also the card image) and the diagnosis distribution are the report's own figures, embedded in the PDF. The matrix image is placed on a white 16:9 frame so it fits the card layout.
 - The Avicenna page has no photos of people. The dashboard includes the Avicenna logo, not a photo.
+
+### Update: roles and one finding
+
+Requested after review, on the same branch:
+
+- Added a My role section to each page. STAT 432: "I built the machine learning models and helped write the final synthesis." Avicenna: "I collected the data and helped build the final presentation."
+- Avicenna page: the last finding now reads "Avicenna's target population. About 3.5% of county residents, around 8K people, are uninsured. These are the residents Avicenna exists to serve."
