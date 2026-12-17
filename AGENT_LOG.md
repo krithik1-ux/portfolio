@@ -100,3 +100,23 @@ Requested after review, on the same branch:
 - Graduation Rates page: removed teammates' names. The team credit reads "Team project with three teammates." In the Data section, ACS Census is marked as my source and the other three sources as teammates' sources.
 - Renamed "Instagram Engagement Analysis" to "Social Media Engagement: LinkedIn and Instagram" in the page title, heading, home card, file name (`projects/social-media-engagement.html`) and chart asset names. The prompt quoted above keeps its original wording.
 - Social Media page: changed the "Made by me" chart labels to "Chart by me". Added a sentence to My role about the staged workflow and that the charts were built from teammates' prepared data and analysis.
+
+## 2026-12-18: Round 4: image alignment and team line
+
+### Prompt
+
+```text
+PR #3 is merged. Start a new branch from main.
+
+Fix two things:
+1. On all project pages, the main image at the top is stuck to the left edge of the screen on wide screens (1600px+). Align it with the title and text column, like the rest of the page. Check at 1280, 1600 and 2400px wide.
+2. Graduation Rates page: the team line repeats "Team project". Change it to: "Team project with three teammates, BADM 554 Enterprise Database Management."
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Cause of the image problem: the `.project-figure` rule set `margin: 48px 0 0`, which overrode the `auto` side margins that `.wrap` uses to center the column. The fix is `margin: 48px auto 0`.
+- Checked in a headless browser on all three project pages. The image's left edge matches the title and text column at 320, 1280, 1600 and 2400px, with no sideways scrolling.
+- The team line now reads exactly as the prompt asks.

@@ -249,7 +249,7 @@ button:focus-visible {
 }
 .btn-outline:hover { background: var(--accent-soft); }
 
-.project-figure { margin: 48px 0 0; }
+.project-figure { margin: 48px auto 0; }
 
 .project-figure img {
   width: 100%;
