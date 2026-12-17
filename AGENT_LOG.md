@@ -201,3 +201,33 @@ Requested after review, on the same branch:
 
 - Both posts stay at their current length. The triage post is 312 words and the data post is 291, below the 350-word minimum from the earlier request.
 - The company name is "LinkIt!", as in the notes. This confirms the bracketed choice in the earlier request.
+
+## 2026-12-18: Design round 1
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Design round 1: make the site cleaner, more uniform and more polished, while staying minimal.
+
+1. Color: change the accent color from green to navy blue everywhere (buttons, links, tags, highlights). Keep everything else neutral: white, light gray, and dark gray text.
+2. Card covers: replace the chart images on the home-page cards with matching minimal covers. Each cover is a simple SVG in the same style: a soft neutral or light navy background with one simple line icon that fits the item (for example a house for College-Town Home Sales, a graduation cap for Graduation Rates, a chat bubble for Social Media, a heart or clinic for Avicenna, a stethoscope for Appendicitis, a car for Triage, a document for Making Messy Data Fit). Same size, layout and colors for every cover. Keep the real screenshots and charts on the project pages.
+3. Typography: use a clean Google Font (Inter or Manrope).
+4. Home page: add one short intro sentence under my tagline (from my About page), and section headings "Data projects" and "Writing" above the cards. Make all cards the same height.
+5. Navigation: add a Contact link that goes to the contact section of the About page.
+6. Add subtle hover effects on cards and buttons, and a visible keyboard focus.
+
+Check at 375, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request titled "Design round 1"; don't merge.
+```
+
+### Decisions
+
+- Accent: navy (`#1f3a5f`), with a darker navy for hover (`#172c49`) and a pale navy tint for tags and highlights (`#e8edf5`). The SVG graphics (the triage flowchart and the messy-data illustration) were recolored to match. Text, borders and backgrounds stay neutral.
+- Covers: seven SVG covers in `assets/covers/`. Each has the same size (16:9), a light navy background (`#eef2f7`) and one navy line icon: house, graduation cap, chat bubble, heart, stethoscope, car and document. The home-page cards use these covers. The project pages keep their screenshots and charts, and the blog post figures are unchanged apart from the color.
+- Typography: Inter from Google Fonts, loaded on every page.
+- Home page: the About page's sentence "I am a full-time Master's student at the University of Illinois Urbana-Champaign studying Business Analytics." sits under the tagline. Two sections: "Data projects" (five cards) and "Writing" (two cards). All cards are the same height, set by a shared minimum body height.
+- Navigation: a Contact link on every page goes to `about.html#contact`. The Contact heading on the About page has that anchor.
+- Hover and focus: cards lift slightly with a soft shadow on hover. Buttons darken and lift slightly. Keyboard focus is a 3px navy outline on links, buttons and cards. Motion is turned off for users who prefer reduced motion.
+- Checked at 375, 1280 and 1600px: no sideways scrolling, no broken images, all cards the same height on the home page, and the project images still line up with the page text.
+- The five data cards sit in a 2-column layout at 375px and 3 columns at 1280px and above, which leaves one empty slot in the last row at desktop widths.
