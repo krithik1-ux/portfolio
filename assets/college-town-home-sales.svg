@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration of a green bar chart with a trend line">
+  <rect width="1600" height="1000" fill="#eef3f0"/>
+  <g stroke="#cfdcd6" stroke-width="2">
+    <line x1="160" y1="800" x2="1440" y2="800"/>
+    <line x1="160" y1="640" x2="1440" y2="640"/>
+    <line x1="160" y1="480" x2="1440" y2="480"/>
+    <line x1="160" y1="320" x2="1440" y2="320"/>
+  </g>
+  <g fill="#2f6f5a">
+    <rect x="220" y="520" width="110" height="280" rx="8"/>
+    <rect x="390" y="430" width="110" height="370" rx="8"/>
+    <rect x="560" y="600" width="110" height="200" rx="8"/>
+    <rect x="730" y="360" width="110" height="440" rx="8"/>
+    <rect x="900" y="470" width="110" height="330" rx="8"/>
+    <rect x="1070" y="390" width="110" height="410" rx="8"/>
+    <rect x="1240" y="540" width="110" height="260" rx="8"/>
+  </g>
+  <polyline points="275,460 445,380 615,430 785,300 955,350 1125,280 1295,330" fill="none" stroke="#9cc3b2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffffff" stroke="#2f6f5a" stroke-width="6">
+    <circle cx="275" cy="460" r="14"/>
+    <circle cx="445" cy="380" r="14"/>
+    <circle cx="615" cy="430" r="14"/>
+    <circle cx="785" cy="300" r="14"/>
+    <circle cx="955" cy="350" r="14"/>
+    <circle cx="1125" cy="280" r="14"/>
+    <circle cx="1295" cy="330" r="14"/>
+  </g>
+</svg>
