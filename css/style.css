@@ -150,6 +150,16 @@ button:focus-visible {
   color: var(--text-soft);
 }
 
+.hero .actions { margin-top: 40px; }
+
+/* Home: Experience and Education sit side by side on desktop */
+
+.split { display: grid; gap: 0 56px; }
+
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; }
+}
+
 .section-label {
   margin: 0 0 24px;
   font-size: 0.8rem;
@@ -159,44 +169,23 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* Work grid: 1 column on phones, 2 on tablets, 3 on desktop.
-   A last card alone on its row spans the full row (tablet) or two columns (desktop),
-   so no row ends with an empty slot. */
+/* Work grid: every card is the same size. Three per row on desktop, two on tablet,
+   one on phones. A last row that is not full is centered. */
 .grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 32px;
-  grid-template-columns: 1fr;
 }
 
+.grid > .card { flex: 0 0 100%; }
+
 @media (min-width: 640px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
-  .grid > .card:last-child:nth-child(odd) img {
-    width: 50%;
-    aspect-ratio: auto;
-    height: auto;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
+  .grid > .card { flex-basis: calc((100% - 32px) / 2); }
 }
 
 @media (min-width: 900px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-  .grid > .card:last-child:nth-child(odd) { grid-column: auto; flex-direction: column; }
-  .grid > .card:last-child:nth-child(odd) img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .grid > .card:last-child:nth-child(3n + 2) { grid-column: span 2; flex-direction: row; }
-  .grid > .card:last-child:nth-child(3n + 2) img {
-    width: 50%;
-    aspect-ratio: auto;
-    height: auto;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
-  }
+  .grid > .card { flex-basis: calc((100% - 64px) / 3); }
 }
 
 .card {

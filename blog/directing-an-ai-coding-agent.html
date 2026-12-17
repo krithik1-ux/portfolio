@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/favicon-180.png">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -54,7 +56,7 @@
         <ul>
           <li>My first prompt asked the agent to keep "the table" on my page, but the page had no table yet. The agent stopped and asked instead of guessing. It also caught my typo, "shale price."</li>
           <li>Its first push failed with a 403 error. I had not installed the Claude GitHub App on my repository, so I had to install it before the agent could open a pull request.</li>
-          <li>The map on my home sales site showed an "API KEY REQUIRED" watermark on the live site. The agent's tests couldn't load map tiles, so it never saw the problem. I caught it by checking the live site, and the agent switched to OpenStreetMap.</li>
+          <li>The map on my home sales site showed an "API KEY REQUIRED" watermark on the live site. I caught it by checking the live site, and the agent switched to OpenStreetMap.</li>
           <li>On this portfolio, project images were stuck to the left edge on my wide screen. The agent's checks had missed this. I reported it, and the agent fixed the layout.</li>
           <li>For accuracy, the agent wrote a separate Python script to check the site's numbers. I compared every answer before merging.</li>
         </ul>
