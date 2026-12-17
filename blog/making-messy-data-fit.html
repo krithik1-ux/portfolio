@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making Messy Data Fit: Lessons from Building Education Reports | Krithi Kandury</title>
+  <meta name="description" content="What working as a Data Analyst at an education software company taught me about turning messy district data into a standard format.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Krithi Kandury</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="site-nav">
+          <li><a href="../index.html" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero wrap">
+      <a class="back" href="../index.html#work">&larr; All work</a>
+      <span class="tag">Writing</span>
+      <h1>Making Messy Data Fit: Lessons from Building Education Reports</h1>
+      <p class="lede">At an education software company, much of my job was taking data that did not fit the system and making it fit.</p>
+    </section>
+
+    <section class="project-figure wrap">
+      <img src="../assets/making-messy-data-fit.svg" alt="Illustration: scattered, uneven bars on the left turn into an even grid of rows on the right." width="1200" height="675">
+      <figcaption>Messy inputs, standard outputs.</figcaption>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <p>I worked as a Data Analyst at LinkIt!, an education software company that manages data for school districts.</p>
+
+        <h2>Data uploads</h2>
+        <p>Districts gave me their data in Excel. My job was to format that data into a structured layout and upload it to the data platform the districts used. Each file had to match the standard format before it could be uploaded. Each district's file was its own starting point, so I had to read it carefully before formatting it. I used Excel, Python and SQL for this work.</p>
+
+        <h2>Navigation reports</h2>
+        <p>I also created Navigation reports. These take benchmark assessment data and produce documents with graphs and overview insights. The reports cover overall student performance and performance for each teacher. The graphs and overview insights turn raw results into something a reader can scan. The same benchmark data could be read at two levels: how the whole student body performed, and how each teacher's students performed.</p>
+
+        <h2>The challenge: missing fields</h2>
+        <p>The hardest part was turning complex data into the standard format when fields were missing. A district's file did not always contain every field the standard format needed, and the upload still had to work. I had to find a way to produce a clean result with the information I had. I could not simply leave a field out, and I could not fill it in with something I had no basis for. The solution had to sit between those two.</p>
+
+        <h2>What it taught me</h2>
+        <p>It taught me how to find a solution even without all the information. In analytics, the complete dataset you want is rarely the one you get. You can wait for a perfect file, or you can work with what you have, be clear about what is missing, and still deliver something useful. I learned to do the second.</p>
+        <p>Formatting work is easy to overlook, but everything downstream depends on it. A report with a missing or misplaced field is hard to trust, and the reports I built were only useful if the data behind them was in the right shape.</p>
+        <p>The skill I took from this work applies directly to analytics. Before any analysis, someone has to ask whether the data is complete enough to answer the question, and what to do about the gaps.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Krithi Kandury</span>
+      <a href="https://www.linkedin.com/in/krithi-kandury">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

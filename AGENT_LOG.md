@@ -160,3 +160,29 @@ Requested after review, on the same branch:
 
 - Added a My role section to each page. STAT 432: "I built the machine learning models and helped write the final synthesis." Avicenna: "I collected the data and helped build the final presentation."
 - Avicenna page: the last finding now reads "Avicenna's target population. About 3.5% of county residents, around 8K people, are uninsured. These are the residents Avicenna exists to serve."
+
+## 2026-12-18: Round 6: Two Writing posts
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Add two blog posts (tag: Writing), each 400–600 words, in first person, using only my notes below. Don't invent numbers, results or details. Add a card for each on the home page.
+
+1. Title: "Triage Under Pressure: What Auto Claims Taught Me About Decision-Making"
+[notes: State Farm property/casualty auto claims unit; Express Claims Specialist intern, then full-time Claims Injury Specialist; typical day; escalation rules; 8–10 claims a day; include a flowchart; end with analytics]
+
+2. Title: "Making Messy Data Fit: Lessons from Building Education Reports"
+[notes: Data Analyst at LinkIt!; data uploads; Excel, Python and SQL; Navigation reports; missing fields; no district names, student data or internal details]
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Both posts are in `blog/` and have cards on the home page with the "Writing" tag. Each post is between 400 and 600 words.
+- The triage post's flowchart checks the rules in the order they appear in the notes (two or more cars, injury, total loss, otherwise Express). The notes don't say which rule takes priority when a claim meets more than one, so the flowchart shows the order in the notes only.
+- The two posts include some first-person reflection that goes beyond the notes, for example about consistency and what the analytics takeaways are. The facts, numbers and examples come only from the notes. One sentence was removed because it claimed a personal habit the notes don't mention.
+- No district names, student data or internal details are included.
+- Card images: the escalation flowchart (triage post) and a simple SVG showing messy bars becoming an even grid (data post).
