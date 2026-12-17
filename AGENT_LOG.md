@@ -339,3 +339,36 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - It lists the five data projects and three blog posts by their page titles, and describes the About page as the home page.
 - The "How it was built" section says each round was a branch and a pull request into `main`. It does not claim every pull request was reviewed.
 - The folder layout lists the top-level files and folders. It does not describe anything else on the site.
+
+## 2026-12-17: Round 11: Design round 4, warm and elegant style
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Design round 4: make the site more elegant and warm, inspired by the attached screenshot. Use it for style direction only; don't copy its text, images, or layout details. Don't add new content or pictures.
+
+- Background: warm off-white or cream everywhere (for example #F7F3EE) instead of bright white. Cards and cover backgrounds in a slightly darker warm tone.
+- Fonts: an elegant serif for headings and my name (Cormorant Garamond from Google Fonts, self-hosted under assets/fonts/ if needed). Keep a clean, light sans-serif for body text.
+- Navigation: small, uppercase, letter-spaced links, like the reference.
+- Buttons: soft and understated (a light warm fill or thin navy outline, small uppercase letter-spaced text), not bold pills.
+- Keep navy blue as the accent color. Make sure text still has strong contrast on the warmer background.
+- Card covers: keep the navy line icons on the new warm background.
+- More generous white space, especially on the home page.
+
+Check every page at 375, 1280 and 1600px. Don't change any text. Add to AGENT_LOG.md. Open a pull request titled "Design round 4: warm, elegant style"; don't merge.
+```
+
+### Decisions
+
+- **Reference screenshot:** the screenshot did not arrive with the message and is not in the upload folder, so the direction was taken from the written brief.
+- **Colors:** the page background is #F7F3EE. Cards are a slightly darker #EFE8DE, and cover backgrounds are #E8DFD2 (the cover SVGs were changed to match). The text is warm near-black, and the muted text is #6A6259, which keeps at least 4.5:1 contrast on the cards. Navy #1F3A5F stays the accent.
+- **Fonts:** Cormorant Garamond (weights 500, 600 and 700) is self-hosted in `assets/fonts/` and used for the name, page titles, section headings, card titles, job titles and the Next links. Inter, loaded from Google Fonts, stays for body text.
+- **Navigation and buttons:** nav links are small, uppercase and letter-spaced. Buttons are thin navy outlines with small uppercase text and square corners. The solid navy button is gone.
+- **Spacing:** more space above and below sections, especially on the home page.
+- **Text:** no HTML changed. Only `css/style.css` and the cover SVGs changed, plus the new font files.
+
+### Font license (Design round 4)
+
+- Added `assets/fonts/OFL.txt`, the SIL Open Font License 1.1 text for Cormorant Garamond, which is self-hosted in the same folder.
