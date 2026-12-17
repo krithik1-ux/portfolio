@@ -372,3 +372,22 @@ Check every page at 375, 1280 and 1600px. Don't change any text. Add to AGENT_LO
 ### Font license (Design round 4)
 
 - Added `assets/fonts/OFL.txt`, the SIL Open Font License 1.1 text for Cormorant Garamond, which is self-hosted in the same folder.
+
+## 2026-12-17: Round 13: Home tagline and intro
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+On the home page, replace the tagline and intro sentence with:
+Tagline: "Data with a human side."
+Intro: "I studied how people think, then learned how to measure it. Now I'm finishing my Master's in Business Analytics at the University of Illinois, turning messy data into decisions people can act on."
+Don't change anything else. Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Only the tagline and intro paragraph on `index.html` changed, using the text from the request. Nothing else on the page changed.
+- The intro's new wording replaces the earlier sentence about being a full-time Master's student. The change is text only, so the existing styles and classes still apply.
+- Checked at 375, 768, 1280 and 1600px: no horizontal scrolling.
