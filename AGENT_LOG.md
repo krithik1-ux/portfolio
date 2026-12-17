@@ -120,3 +120,36 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - Cause of the image problem: the `.project-figure` rule set `margin: 48px 0 0`, which overrode the `auto` side margins that `.wrap` uses to center the column. The fix is `margin: 48px auto 0`.
 - Checked in a headless browser on all three project pages. The image's left edge matches the title and text column at 320, 1280, 1600 and 2400px, with no sideways scrolling.
 - The team line now reads exactly as the prompt asks.
+
+## 2026-12-18: Round 5: Avicenna and STAT 432 project pages
+
+### Prompt
+
+```text
+PR #4 is merged. Start a new branch from main.
+
+Add two project pages:
+
+1. Avicenna Community Health Center: Community Needs Analysis (Data project), IS 457. Client project for Avicenna, a free community health clinic in Champaign-Urbana. Team project with three teammates. My role: [your role].
+Use the attached slide screenshots. Avicenna needed community-level data to strengthen grant applications. Privacy (HIPAA) blocked access to patient data, so we built a population-comparison dashboard from public sources (CUPHD Health Atlas, CHNAs, IDPH Community Map, ACS/Census, CDC PLACES). Key findings: 88% of Champaign County's 8,266 uninsured people are ages 19–64; part-time/gig workers are uninsured at 8.2% vs. 2.5% for full-time workers; men are about 1.5x more likely to be uninsured; about 3.5% of county residents (~8K) are uninsured; cost is the #1 reason people are uninsured. Show the dashboard slide.
+
+2. Predicting Pediatric Appendicitis with Machine Learning (Data project), STAT 432. Team project with two teammates. My role: [your role].
+Use the attached PDF report: goal, the Regensburg Pediatric Appendicitis dataset (782 patients, 53 variables; credit Marcinkevičs et al., 2024), preprocessing, the 4 models, the results table, the top predictors, and the feature importance chart. Don't mention ROC-AUC (no AUC values were reported). For length of stay, say linear regression was numerically unstable instead of showing its numbers.
+
+Use only what's in the files and my notes; don't make anything up. Remove all teammate names. Don't use photos of people. Add a card for each on the home page. Don't add the PDF to the repo.
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- My role: the prompt left "[your role]" as a placeholder, and the notes don't say what my role was. Neither page has a "My role" section. Add the role for each project to fill this in.
+- Feature importance chart: the report describes feature importance in text (the top predictors) but has no feature importance chart. The report's only charts are the confusion matrix and the diagnosis distribution. Only those two charts are shown.
+- ROC-AUC: not mentioned, as the prompt asked. The report's wording about "highest AUC" was left out.
+- Length of stay: the table shows gradient boosting, random forest and k-nearest neighbors. Linear regression is described as numerically unstable, with no numbers.
+- Random forest: the report's description of random forests repeats its gradient boosting wording. The page uses a plain description of random forests as an ensemble of decision trees.
+- Results table: on phones each row is stacked as label and value, because six narrow columns broke words mid-word.
+- Team credit: both pages say "Team project with" the number of teammates, with no names. The report's author list and instructor are left out.
+- Avicenna dashboard: the card and page use the dashboard slide. The problem statement and key insights slides are summarized in the text, not shown.
+- STAT 432 charts: the confusion matrix (also the card image) and the diagnosis distribution are the report's own figures, embedded in the PDF. The matrix image is placed on a white 16:9 frame so it fits the card layout.
+- The Avicenna page has no photos of people. The dashboard includes the Avicenna logo, not a photo.

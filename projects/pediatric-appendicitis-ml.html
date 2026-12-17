@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Pediatric Appendicitis with Machine Learning | Krithi Kandury</title>
+  <meta name="description" content="A STAT 432 team project: four machine learning models predict pediatric appendicitis from clinical, laboratory and ultrasound data. Gradient boosting was the most accurate.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Krithi Kandury</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="site-nav">
+          <li><a href="../index.html" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero wrap">
+      <a class="back" href="../index.html#work">&larr; All work</a>
+      <span class="tag">Data project</span>
+      <h1>Predicting Pediatric Appendicitis with Machine Learning</h1>
+      <p class="lede">Can machine learning predict pediatric appendicitis from routine clinical and ultrasound data? Our best model, gradient boosting, reached 0.9808 accuracy on a held-out test set.</p>
+      <p class="team-line">STAT 432 Final Project. Team project with two teammates. Submitted December 10, 2025.</p>
+    </section>
+
+    <figure class="project-figure wrap">
+      <img src="../assets/stat432-confusion-matrix.webp" alt="Confusion matrix for the gradient boosting model. 92 appendicitis cases were predicted correctly and 1 was missed. 61 non-appendicitis cases were predicted correctly and 2 were false alarms." width="1200" height="675">
+      <figcaption>Confusion matrix for gradient boosting on the test set. It correctly identified 92 appendicitis cases and missed 1. It correctly identified 61 non-appendicitis cases and flagged 2 as appendicitis.</figcaption>
+    </figure>
+
+    <section class="wrap facts-section" aria-labelledby="facts-title">
+      <h2 class="section-label" id="facts-title">Key facts</h2>
+      <dl class="stats">
+        <div>
+          <dt>Patients</dt>
+          <dd class="stat-value">782</dd>
+          <dd class="stat-note">Children with abdominal pain, 2016 to 2021</dd>
+        </div>
+        <div>
+          <dt>Variables</dt>
+          <dd class="stat-value">53</dd>
+          <dd class="stat-note">Clinical, laboratory and ultrasound</dd>
+        </div>
+        <div>
+          <dt>Models compared</dt>
+          <dd class="stat-value">4</dd>
+        </div>
+        <div>
+          <dt>Best accuracy</dt>
+          <dd class="stat-value">0.9808</dd>
+          <dd class="stat-note">Gradient boosting</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>Goal</h2>
+        <p>We had three goals. First, build models that predict whether a child has appendicitis, and test whether machine learning can beat traditional clinical assessment. Second, model hospital length of stay. Third, find which clinical, laboratory and ultrasound features matter most, and whether they match the medical literature.</p>
+
+        <h2>Data</h2>
+        <p>We used the Regensburg Pediatric Appendicitis dataset (Marcinkevičs et al., 2024). It contains 782 patients and 53 variables, collected at a German pediatric hospital between 2016 and 2021. The variables cover demographics, vital signs, physical exam findings, laboratory markers such as white blood cell count (WBC) and C-reactive protein (CRP), clinical scores such as the Alvarado score, and ultrasound descriptors.</p>
+        <p>The outcomes are appendicitis diagnosis (yes or no), management type, severity, and length of stay (LOS) in days. The classes are slightly imbalanced, with more appendicitis cases than non-appendicitis cases.</p>
+        <p class="citation">Marcinkevičs, R., Wolfertstetter, P. R., Klimiene, U., Chin-Cheong, K., Paschke, A., Zerres, J., ... &amp; Vogt, J. E. (2024). Interpretable and intervenable ultrasonography-based machine learning models for pediatric appendicitis. <em>Medical Image Analysis</em>, 91, 103042.</p>
+
+        <h2>Preprocessing</h2>
+        <p>Numeric variables with missing values were filled with the median. Median filling is less sensitive to extreme values, which matters for right-skewed lab values such as WBC and CRP. All numeric variables were then standardized: we subtracted the mean and divided by the standard deviation.</p>
+        <p>Categorical variables were filled with their most frequent category and then one-hot encoded, so each category gets its own indicator column.</p>
+        <p>To avoid data leakage, every preprocessing step was fit on the training set only and then applied to the test set. The data were split 80% for training and 20% for testing, using stratified sampling to keep the ratio of appendicitis to non-appendicitis cases the same in both sets.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/stat432-diagnosis-distribution.webp" alt="Bar chart of diagnosis distribution: more patients with appendicitis than without." width="540" height="393" loading="lazy">
+        <figcaption>Diagnosis distribution. The dataset has more appendicitis cases than non-appendicitis cases.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>Models</h2>
+        <p><strong>Logistic regression</strong> was the baseline. It models the log-odds of appendicitis as a linear combination of predictors, and its coefficients can be compared with known clinical risk factors.</p>
+        <p><strong>Random forest</strong> is an ensemble of decision trees.</p>
+        <p><strong>Gradient boosting</strong> builds decision trees one after another, with each tree correcting the errors of the ones before it. It captures complex patterns, and it frequently outperforms other methods on structured clinical data with mixed variable types.</p>
+        <p><strong>k-nearest neighbors (k = 15)</strong> classifies each patient by the majority diagnosis among the closest patients. It does not assume a fixed form for the relationship, but it depends heavily on feature scaling.</p>
+
+        <h2>Results</h2>
+        <p>We compared the models on accuracy, precision, recall, F1 score and confusion matrices. High recall means fewer appendicitis cases are missed. High precision means fewer false alarms, which can lead to unnecessary surgical evaluation.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Classification results on the test set</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col" class="num">Accuracy</th>
+                <th scope="col" class="num">Appendicitis precision</th>
+                <th scope="col" class="num">Appendicitis recall</th>
+                <th scope="col" class="num">Appendicitis F1</th>
+                <th scope="col" class="num">No appendicitis precision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gradient boosting</th>
+                <td class="num" data-label="Accuracy">0.9808</td>
+                <td class="num" data-label="Appendicitis precision">0.98</td>
+                <td class="num" data-label="Appendicitis recall">0.99</td>
+                <td class="num" data-label="Appendicitis F1">0.98</td>
+                <td class="num" data-label="No appendicitis precision">0.98</td>
+              </tr>
+              <tr>
+                <th scope="row">Random forest</th>
+                <td class="num" data-label="Accuracy">0.9679</td>
+                <td class="num" data-label="Appendicitis precision">0.98</td>
+                <td class="num" data-label="Appendicitis recall">0.97</td>
+                <td class="num" data-label="Appendicitis F1">0.97</td>
+                <td class="num" data-label="No appendicitis precision">0.95</td>
+              </tr>
+              <tr>
+                <th scope="row">Logistic regression</th>
+                <td class="num" data-label="Accuracy">0.9359</td>
+                <td class="num" data-label="Appendicitis precision">0.95</td>
+                <td class="num" data-label="Appendicitis recall">0.95</td>
+                <td class="num" data-label="Appendicitis F1">0.95</td>
+                <td class="num" data-label="No appendicitis precision">0.92</td>
+              </tr>
+              <tr>
+                <th scope="row">k-nearest neighbors (k = 15)</th>
+                <td class="num" data-label="Accuracy">0.7821</td>
+                <td class="num" data-label="Appendicitis precision">0.86</td>
+                <td class="num" data-label="Appendicitis recall">0.75</td>
+                <td class="num" data-label="Appendicitis F1">0.80</td>
+                <td class="num" data-label="No appendicitis precision">0.69</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Gradient boosting was the strongest model, with balanced precision and recall. Random forest performed similarly well but had slightly lower recall. Logistic regression performed moderately, and it often misses interactions between predictors. K-nearest neighbors performed the weakest, which suggests the feature space is too complex for simple distance calculations.</p>
+        <p>Clinically, the tree-based models were most effective at identifying appendicitis cases. They reduced missed diagnoses compared with the linear and distance-based models.</p>
+
+        <h2>Top predictors</h2>
+        <p>Across models, these predictors ranked highly:</p>
+        <ul>
+          <li>White blood cell count (WBC)</li>
+          <li>C-reactive protein (CRP)</li>
+          <li>Rebound tenderness and right lower quadrant (RLQ) tenderness</li>
+          <li>Appendix visibility and diameter on ultrasound</li>
+          <li>Fever and inflammatory markers</li>
+        </ul>
+        <p>Inflammatory markers and ultrasound characteristics were the dominant predictors. This matches the literature, which links elevated WBC and CRP and positive imaging with appendicitis.</p>
+
+        <h2>Length of stay</h2>
+        <p>As a secondary goal, we modeled hospital length of stay with regression versions of the same model families. Linear regression was numerically unstable on this data, so we do not report its results.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Length-of-stay regression results on the test set</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col" class="num">MAE</th>
+                <th scope="col" class="num">RMSE</th>
+                <th scope="col" class="num">R²</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gradient boosting regressor</th>
+                <td class="num" data-label="MAE">0.997</td>
+                <td class="num" data-label="RMSE">1.83</td>
+                <td class="num" data-label="R²">0.529</td>
+              </tr>
+              <tr>
+                <th scope="row">Random forest regressor</th>
+                <td class="num" data-label="MAE">0.962</td>
+                <td class="num" data-label="RMSE">1.84</td>
+                <td class="num" data-label="R²">0.528</td>
+              </tr>
+              <tr>
+                <th scope="row">k-nearest neighbors regressor (k = 15)</th>
+                <td class="num" data-label="MAE">1.15</td>
+                <td class="num" data-label="RMSE">2.22</td>
+                <td class="num" data-label="R²">0.307</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Length of stay was moderately predictable. That is expected, because hospital stays depend on many factors beyond the first clinical measurements. Unlike diagnosis, length of stay cannot be fully explained by labs and ultrasound alone.</p>
+
+        <h2>Discussion</h2>
+        <p>The results suggest machine learning can predict pediatric appendicitis from routine clinical and ultrasound data. Gradient boosting performed best overall, with the highest accuracy and recall, and random forest also performed strongly. The predictors that mattered most, including WBC, CRP and ultrasound visibility, match clinical expectations.</p>
+        <p><strong>Limitations.</strong> The data come from a single German pediatric hospital. Further validation and refinement are needed before clinical use. Future work could expand the feature set, validate the models on external data, and evaluate them in real clinical settings.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Krithi Kandury</span>
+      <a href="https://www.linkedin.com/in/krithi-kandury">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>
