@@ -92,3 +92,11 @@ Don't add the PDFs to the repo. Add to AGENT_LOG.md. Open a pull request into ma
 - The graduation approach mentions the team's AI use (Claude and ChatGPT for code, documentation and SQL review), taken from the deck's AI attribution slide.
 - Home cards: the card image ratio changed from 16:10 to 16:9, so the wide slide images are not cropped at the sides.
 - Statistics and quotes on both pages come from the PDF slides. Nothing was added beyond the slides and the prompt's notes.
+
+### Update: names, project title and chart labels
+
+Requested after review, on the same branch:
+
+- Graduation Rates page: removed teammates' names. The team credit reads "Team project with three teammates." In the Data section, ACS Census is marked as my source and the other three sources as teammates' sources.
+- Renamed "Instagram Engagement Analysis" to "Social Media Engagement: LinkedIn and Instagram" in the page title, heading, home card, file name (`projects/social-media-engagement.html`) and chart asset names. The prompt quoted above keeps its original wording.
+- Social Media page: changed the "Made by me" chart labels to "Chart by me". Added a sentence to My role about the staged workflow and that the charts were built from teammates' prepared data and analysis.

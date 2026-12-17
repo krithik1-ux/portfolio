@@ -263,7 +263,7 @@ button:focus-visible {
   color: var(--muted);
 }
 
-.made-by {
+.chart-by {
   display: inline-block;
   margin-right: 6px;
   padding: 2px 8px;
