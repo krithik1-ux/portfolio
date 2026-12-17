@@ -256,3 +256,37 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - Every fact and example comes from the notes. The post uses the same header, footer and styles as the other posts.
 - Cover: `assets/covers/agent.svg`, the same size, background and navy line style as the other covers, showing a chat bubble with a code bracket. The card sits in the Writing row on the home page.
 - The notes don't say whether the agent kept the table prompt, or how the 403 error was resolved beyond installing the app. The post states only what the notes say.
+
+## 2026-12-17: Round 8: Design round 2
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Design round 2:
+1. Make About the first page people see: the site's home page (index.html) should show my About content, and the project grid moves to its own Work page (work.html). Navigation order: About, Work, Contact. Update every link, card and "All work" back link to match, so nothing breaks.
+2. Work page grid: 3 columns on desktop, 2 on tablet, 1 on phone, so no section has an empty slot that looks off. Keep the "Data projects" and "Writing" sections.
+3. About page: add an "Experience" section with:
+   - Data Analyst, LinkIt! (education software company)
+   - Claims Injury Specialist, State Farm (converted from Express Claims Specialist intern)
+   and an "Education" section: MS in Business Analytics, University of Illinois Urbana-Champaign; background in Behavioral Neuroscience and Psychology with a minor in Data Science.
+   Add a "Tools" line: Python (pandas), SQL, Excel, Jupyter notebooks, Claude Code.
+   Link each job to its blog post. Add a clear "View my work" button near the top.
+4. Footer on every page: email, LinkedIn, and GitHub (https://github.com/krithik1-ux).
+5. At the bottom of each project and blog page, add a "Next" link to the next item, so visitors can browse without going back.
+
+Don't add dates or details that aren't listed here. Check every link works, and check at 375, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request titled "Design round 2"; don't merge.
+```
+
+### Decisions
+
+- **Home page:** `index.html` now holds the About content: intro, a "View my work" button, Experience, Education, Tools, Interests, Looking for, and Contact. The two sentences that repeated the intro and Education, and the line about coursework tools, were removed; the Education and Tools sections cover them.
+- **Work page:** `work.html` holds the Data projects and Writing sections. The grid is 3 columns on desktop (900px and up), 2 on tablet (640px to 899px), and 1 on phone.
+- **Empty slots:** five projects leave one slot in a 3-column grid. The fifth card spans two columns on desktop and the full row on tablet, with its image on the left. The third Writing card spans the full row on tablet. Card bodies share one minimum height, so all cards match.
+- **About page:** `about.html` is now a redirect to the home page. It keeps the `#contact` anchor, so old links still land on the contact section.
+- **Experience links:** each job links to its blog post. LinkIt! links to "Making Messy Data Fit", and State Farm links to "Triage Under Pressure". No dates were added.
+- **Footer:** every page has Email, LinkedIn and GitHub links.
+- **Next links:** each project and blog page ends with a Next link. The order follows the Work page: five projects, then three posts. The last post, "What I Learned Directing an AI Coding Agent", has no Next link.
+- **Back links:** "All work" now points to `work.html`, with `#work` for projects and `#writing` for posts.
+- **Checks:** all internal links and anchors resolve, each page has the three footer links, and there is no horizontal overflow or broken image at 375, 1280 or 1600px. Card heights match across each page at each width.
