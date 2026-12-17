@@ -368,3 +368,7 @@ Check every page at 375, 1280 and 1600px. Don't change any text. Add to AGENT_LO
 - **Navigation and buttons:** nav links are small, uppercase and letter-spaced. Buttons are thin navy outlines with small uppercase text and square corners. The solid navy button is gone.
 - **Spacing:** more space above and below sections, especially on the home page.
 - **Text:** no HTML changed. Only `css/style.css` and the cover SVGs changed, plus the new font files.
+
+### Font license (Design round 4)
+
+- Added `assets/fonts/OFL.txt`, the SIL Open Font License 1.1 text for Cormorant Garamond, which is self-hosted in the same folder.
