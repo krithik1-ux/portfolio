@@ -231,3 +231,28 @@ Check at 375, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request titled "
 - Hover and focus: cards lift slightly with a soft shadow on hover. Buttons darken and lift slightly. Keyboard focus is a 3px navy outline on links, buttons and cards. Motion is turned off for users who prefer reduced motion.
 - Checked at 375, 1280 and 1600px: no sideways scrolling, no broken images, all cards the same height on the home page, and the project images still line up with the page text.
 - The five data cards sit in a 2-column layout at 375px and 3 columns at 1280px and above, which leaves one empty slot in the last row at desktop widths.
+
+## 2026-12-18: Round 7: Writing post on directing an AI coding agent
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Add a blog post (tag: Writing), first person, 300–500 words, using only my notes below. Don't invent details or numbers. Add a card for it on the home page.
+
+Title: "What I Learned Directing an AI Coding Agent"
+
+[notes: two websites built with Claude Code; the home sales site took 11 pull requests; pandas, SQL and Jupyter experience; preference for working with the agent; surprise at direct repository edits and pull requests; BADM 554 approach of using an agent to help instead of lead, with each step approved and logged; examples: "the table" prompt and the "shale price" typo, the 403 error and the Claude GitHub App, the "API KEY REQUIRED" watermark and the switch to OpenStreetMap, the stuck project images on the portfolio, and the Python check script; lessons on specific prompts, checking the live result, verifying numbers and responsibility]
+
+For the cover, use the same minimal style as the other cards (a simple line icon, such as a chat bubble with a code bracket).
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- The post is in `blog/directing-an-ai-coding-agent.html`, tagged Writing. It is 447 words, within the 300–500 range.
+- Every fact and example comes from the notes. The post uses the same header, footer and styles as the other posts.
+- Cover: `assets/covers/agent.svg`, the same size, background and navy line style as the other covers, showing a chat bubble with a code bracket. The card sits in the Writing row on the home page.
+- The notes don't say whether the agent kept the table prompt, or how the 403 error was resolved beyond installing the app. The post states only what the notes say.
