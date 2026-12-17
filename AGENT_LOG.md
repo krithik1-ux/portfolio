@@ -372,3 +372,25 @@ Check every page at 375, 1280 and 1600px. Don't change any text. Add to AGENT_LO
 ### Font license (Design round 4)
 
 - Added `assets/fonts/OFL.txt`, the SIL Open Font License 1.1 text for Cormorant Garamond, which is self-hosted in the same folder.
+
+## 2026-12-17: Round 12: Design round 5, matching body font
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Design round 5: the body text font (Inter) looks generic and doesn't match the Cormorant Garamond headings. Change all body text, descriptions, captions, card text, lists and tables to EB Garamond (self-hosted from npm under assets/fonts/, with its OFL license file). Use a slightly larger body size (about 18px) so it stays easy to read, especially on phones. Keep the small uppercase letter-spaced labels (nav, buttons, tags) consistent with the new look. Remove Inter if nothing uses it anymore.
+
+Don't change any text. Check readability at 375, 768, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request titled "Design round 5: matching body font"; don't merge.
+```
+
+### Decisions
+
+- **Base:** `main` includes Design round 4, so this branch starts from it.
+- **Font:** EB Garamond weights 400 (normal and italic), 500 and 600, self-hosted in `assets/fonts/`. Its license is `assets/fonts/EB-Garamond-OFL.txt`.
+- **Body size:** 18px (1.125rem). Lists, paragraphs and intro text use 18px. Card descriptions, entry meta and team lines use about 17px. Captions, tables and footer text were raised slightly for the smaller Garamond x-height.
+- **Labels:** nav, buttons, tags and footer links keep small uppercase letter-spaced styling, at slightly larger sizes so they match the new body font.
+- **Inter:** removed. The Google Fonts links were removed from every page's head. No visible text changed.
+- **Card heights:** the larger text made some cards taller than the old minimum, so the card body's minimum height rose to 20rem. All cards on each page stay the same height.
+- **Text:** no visible text changed. The only HTML changes are the removed font links in the head.

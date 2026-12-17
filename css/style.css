@@ -1,4 +1,33 @@
 @font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Cormorant Garamond";
   font-style: normal;
   font-weight: 500;
@@ -31,7 +60,7 @@
   --accent: #1f3a5f;
   --accent-dark: #172c49;
   --accent-soft: #e9e1d4;
-  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
   --serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
   --max: 960px;
   --narrow: 680px;
@@ -44,8 +73,8 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -130,7 +159,7 @@ button:focus-visible {
   align-items: center;
   padding: 8px 16px;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -151,7 +180,7 @@ button:focus-visible {
 
 .nav-links a {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -176,8 +205,8 @@ button:focus-visible {
 
 .tagline {
   margin: 0;
-  font-size: clamp(1.1rem, 2.6vw, 1.3rem);
-  font-weight: 300;
+  font-size: clamp(1.25rem, 2.8vw, 1.5rem);
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -188,7 +217,7 @@ button:focus-visible {
 .intro {
   max-width: 40em;
   margin: 20px 0 0;
-  font-size: 1.02rem;
+  font-size: 1.125rem;
   color: var(--text-soft);
 }
 
@@ -265,7 +294,7 @@ button:focus-visible {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  min-height: 17.5rem;
+  min-height: 20rem;
   padding: 24px 26px 28px;
 }
 
@@ -273,12 +302,12 @@ button:focus-visible {
 
 .card p {
   margin: 0;
-  font-size: 0.93rem;
+  font-size: 1.0625rem;
   color: var(--muted);
 }
 
 .tag {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -293,7 +322,7 @@ button:focus-visible {
 .back {
   display: inline-block;
   margin-top: 56px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -313,8 +342,8 @@ button:focus-visible {
 .lede {
   max-width: 40em;
   margin: 0 0 32px;
-  font-size: 1.15rem;
-  font-weight: 300;
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -328,7 +357,7 @@ button:focus-visible {
   transition: background-color 0.2s ease, color 0.2s ease;
   display: inline-block;
   padding: 13px 28px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -359,7 +388,7 @@ button:focus-visible {
 
 .team-line {
   margin: 24px 0 0;
-  font-size: 0.93rem;
+  font-size: 1.0625rem;
   color: var(--muted);
 }
 
@@ -367,7 +396,7 @@ button:focus-visible {
   display: inline-block;
   margin-right: 6px;
   padding: 2px 8px;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -383,7 +412,7 @@ button:focus-visible {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-soft);
 }
 
@@ -391,7 +420,7 @@ button:focus-visible {
   caption-side: top;
   text-align: left;
   padding-bottom: 10px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 
@@ -405,7 +434,7 @@ button:focus-visible {
 }
 
 .data-table thead th {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--muted);
 }
@@ -413,14 +442,14 @@ button:focus-visible {
 .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .citation {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
   overflow-wrap: anywhere;
 }
 
 .project-figure figcaption {
   margin-top: 14px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -439,7 +468,7 @@ button:focus-visible {
 }
 
 .stats dt {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -454,7 +483,7 @@ button:focus-visible {
 }
 
 .stat-note {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
@@ -463,7 +492,7 @@ button:focus-visible {
   margin: 0 0 16px;
   padding-left: 1.25rem;
   color: var(--text-soft);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
 }
 
 .prose li { margin-bottom: 10px; }
@@ -487,7 +516,7 @@ button:focus-visible {
 .prose p,
 .about p {
   margin: 0 0 18px;
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   color: var(--text-soft);
 }
 
@@ -504,7 +533,7 @@ button:focus-visible {
 
 .program {
   margin: 0 0 48px;
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   color: var(--muted);
 }
 
@@ -523,7 +552,7 @@ button:focus-visible {
 
 .contact-list span {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -535,7 +564,7 @@ button:focus-visible {
 .site-footer {
   padding: 32px 0;
   border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -555,7 +584,7 @@ button:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -593,14 +622,14 @@ button:focus-visible {
 
 .entry-meta {
   display: block;
-  font-size: 0.93rem;
+  font-size: 1.0625rem;
   color: var(--muted);
 }
 
 .entry-more {
   display: inline-block;
   margin-top: 8px;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -627,7 +656,7 @@ button:focus-visible {
 
 .next-label {
   font-family: var(--font);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -673,7 +702,7 @@ button:focus-visible {
   .data-table td::before {
     content: attr(data-label);
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -700,7 +729,7 @@ button:focus-visible {
   .js .nav-links a {
     display: block;
     padding: 14px 0;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     color: var(--text);
   }
 }
