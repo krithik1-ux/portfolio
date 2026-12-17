@@ -290,3 +290,33 @@ Don't add dates or details that aren't listed here. Check every link works, and 
 - **Next links:** each project and blog page ends with a Next link. The order follows the Work page: five projects, then three posts. The last post, "What I Learned Directing an AI Coding Agent", has no Next link.
 - **Back links:** "All work" now points to `work.html`, with `#work` for projects and `#writing` for posts.
 - **Checks:** all internal links and anchors resolve, each page has the three footer links, and there is no horizontal overflow or broken image at 375, 1280 or 1600px. Card heights match across each page at each width.
+
+## 2026-12-17: Round 9: Design round 3 (final polish)
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Design round 3 (final polish):
+1. Work page: don't stretch any card across two columns. Keep every card the same size, and center the last row when it isn't full.
+2. Home page: add more space between the intro sentence and the "View my work" button. On desktop, use the empty right side well, for example by putting Experience and Education in two columns, without adding new content.
+3. Add a simple favicon: my initials "KK" in navy.
+4. Give every page a clear browser-tab title and a short meta description.
+5. Proofread every page for typos, inconsistent capitalization, and leftover placeholder or agent text.
+
+Check at 375, 768, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request titled "Design round 3"; don't merge.
+```
+
+### Decisions
+
+- **Base branch:** round 2 (PR #9) is not merged yet, so this branch starts from `claude/design-round-2`, not `main`. The PR into `main` therefore also includes the round 2 changes.
+- **Work page:** the grid is now a wrapping flex row with one fixed card width (3 per row on desktop, 2 on tablet, 1 on phone), with the last row centered. The spanning cards from round 2 are removed.
+- **Home page:** the button sits 40px below the intro. Experience and Education are side by side on desktop (900px and up) and stack below that. Tools, Interests, Looking for and Contact stay in the narrow column. No content was added.
+- **Favicon:** `assets/favicon.svg` is a navy "KK" on white. `assets/favicon-180.png` is the Apple touch icon. Every page links both.
+- **Titles and descriptions:** every page has a title and a meta description. The longest descriptions were shortened to about 150 characters or less.
+- **Proofreading:** no typos, inconsistent capitalization or placeholder text were found. The AI post had one sentence not in the notes ("The agent's tests couldn't load map tiles, so it never saw the problem."), which was removed.
+
+### Correction (Design round 3)
+
+- Restored the sentence "The agent's tests couldn't load map tiles, so it never saw the problem." in the AI post. It was in my notes, and I was wrong to remove it.
