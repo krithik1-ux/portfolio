@@ -316,3 +316,7 @@ Check at 375, 768, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request tit
 - **Favicon:** `assets/favicon.svg` is a navy "KK" on white. `assets/favicon-180.png` is the Apple touch icon. Every page links both.
 - **Titles and descriptions:** every page has a title and a meta description. The longest descriptions were shortened to about 150 characters or less.
 - **Proofreading:** no typos, inconsistent capitalization or placeholder text were found. The AI post had one sentence not in the notes ("The agent's tests couldn't load map tiles, so it never saw the problem."), which was removed.
+
+### Correction (Design round 3)
+
+- Restored the sentence "The agent's tests couldn't load map tiles, so it never saw the problem." in the AI post. It was in my notes, and I was wrong to remove it.
