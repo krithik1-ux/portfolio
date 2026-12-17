@@ -436,3 +436,17 @@ Measure the gaps on every page at 375 and 1440px afterward, and confirm no gap b
 - **Margins:** the `.wrap` and `.project-figure` rules set only left and right margins, so the spacing rule can set the top margin.
 - **Duplicate sentence:** "Work was split evenly across phases." was removed from the Social Media top line. It remains in My role. No other text changed.
 - **Measurement:** the gap between content blocks was measured at 375 and 1440px on all ten pages. Every gap is 48px or less on desktop and 56px or less on phones, except one 90px gap on the home page at 1440px. That gap is under the Education column, which is shorter than Experience. The two columns are side by side, so the shorter column ends higher.
+
+## 2026-12-17: Round 15: Intro wording
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+On the home page intro, change "Now I'm finishing my Master's in Business Analytics" to "Now I'm pursuing my Master's in Business Analytics". Don't change anything else. Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Only the phrase "finishing" was changed to "pursuing" in the home page intro. Nothing else changed.
