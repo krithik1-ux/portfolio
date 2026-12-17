@@ -320,3 +320,22 @@ Check at 375, 768, 1280 and 1600px. Add to AGENT_LOG.md. Open a pull request tit
 ### Correction (Design round 3)
 
 - Restored the sentence "The agent's tests couldn't load map tiles, so it never saw the problem." in the AI post. It was in my notes, and I was wrong to remove it.
+
+## 2026-12-17: Round 10: Visitor README
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Rewrite README.md for visitors: my name and a one-line description, a prominent link to the live site https://krithik1-ux.github.io/portfolio/, a short list of what's on the site (About, 5 data projects, 3 blog posts), how it was built (plain HTML/CSS/JS on GitHub Pages, built by directing Claude Code over several pull requests, with AGENT_LOG.md as the log), and the folder layout. Don't add anything that isn't on the site.
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- The README starts from `main`, which already includes Design rounds 2 and 3.
+- It lists the five data projects and three blog posts by their page titles, and describes the About page as the home page.
+- The "How it was built" section says each round was a branch and a pull request into `main`. It does not claim every pull request was reviewed.
+- The folder layout lists the top-level files and folders. It does not describe anything else on the site.
