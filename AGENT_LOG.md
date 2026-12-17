@@ -186,3 +186,13 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - The two posts include some first-person reflection that goes beyond the notes, for example about consistency and what the analytics takeaways are. The facts, numbers and examples come only from the notes. One sentence was removed because it claimed a personal habit the notes don't mention.
 - No district names, student data or internal details are included.
 - Card images: the escalation flowchart (triage post) and a simple SVG showing messy bars becoming an even grid (data post).
+
+### Update: removed details not in the notes
+
+Requested after review, on the same branch:
+
+- Triage post: removed "Before I worked with data full-time" and "the core of what I do now", and the closing paragraph that repeated them. Changed "Those years of claims work" to "My claims work", then removed that paragraph. Removed "Writing the rules down made the decisions consistent" and the sentence after it. Changed the daily-routine sentence to "Much of my day was reaching out to people." Changed the flowchart caption to "The checks I used to route each claim."
+- Data post: removed the sentences about not leaving a field out or filling it in without a basis, and "be clear about what is missing". Kept only that I found a way to produce a clean result with the information I had.
+- Also removed other details not in the notes: how each claim was checked, the claim that each rule pointed to a next step, the file-by-file reading of district data, the claim that the reports' graphs make results easy to scan, and the claim that uploads had to succeed.
+- The company name stays "LinkIt!", as in the notes. The bracketed choice in the request ([LinkIt! / Linkit!]) was not resolved.
+- Word counts after the update: triage post 312, data post 291. Both are below the 350-word minimum requested, because the notes don't contain enough material to reach it without adding content. Left as is pending the user's decision.
