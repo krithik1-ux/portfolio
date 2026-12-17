@@ -413,3 +413,26 @@ Don't change anything else. Add to AGENT_LOG.md. Open a pull request into main; 
 - Only the tagline and intro paragraph on `index.html` changed, using the text from the request. Nothing else on the page changed.
 - The intro's new wording replaces the earlier sentence about being a full-time Master's student. The change is text only, so the existing styles and classes still apply.
 - Checked at 375, 768, 1280 and 1600px: no horizontal scrolling.
+
+## 2026-12-17: Round 14: Spacing fix
+
+### Prompt
+
+```text
+Start a new branch from main.
+
+Fix spacing across the whole site:
+1. Images and charts that come after a text section have about 200px of empty space above them (College-Town, Graduation Rates, Social Media, Appendicitis, and the Triage post). Reduce it so the gap above a figure matches the normal gap between sections (about 48px on desktop, 32px on phones).
+2. Home page: the gap between the intro and "Experience" is about 320px. Reduce it to match the other section gaps.
+3. Social Media page: "Work was split evenly across phases" appears twice. Remove it from the top line so it only appears in My role.
+
+Measure the gaps on every page at 375 and 1440px afterward, and confirm no gap between content blocks is over about 100px. Don't change any other text. Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- **Cause:** each page section had its own padding, and figures had an extra top margin, so the space added up to about 200px above figures and about 320px on the home page.
+- **Fix:** sections no longer add their own vertical padding. Every block in `main` now has a 48px gap above it on desktop and 32px on phones, and the page has 64px (48px on phones) of space before the footer. The figure's extra top margin is gone.
+- **Margins:** the `.wrap` and `.project-figure` rules set only left and right margins, so the spacing rule can set the top margin.
+- **Duplicate sentence:** "Work was split evenly across phases." was removed from the Social Media top line. It remains in My role. No other text changed.
+- **Measurement:** the gap between content blocks was measured at 375 and 1440px on all ten pages. Every gap is 48px or less on desktop and 56px or less on phones, except one 90px gap on the home page at 1440px. That gap is under the Education column, which is shorter than Experience. The two columns are side by side, so the shorter column ends higher.
