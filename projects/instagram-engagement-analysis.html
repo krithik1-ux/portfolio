@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram Engagement Analysis | Krithi Kandury</title>
+  <meta name="description" content="A team study of 252 LinkedIn and 322 Instagram posts from eight Big Ten business schools, asking which content deserves a larger place in the posting mix.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Krithi Kandury</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="site-nav">
+          <li><a href="../index.html" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero wrap">
+      <a class="back" href="../index.html#work">&larr; All work</a>
+      <span class="tag">Data project</span>
+      <h1>Instagram Engagement Analysis</h1>
+      <p class="lede">Which content deserves a larger place in the posting mix? A study of 252 LinkedIn and 322 Instagram posts from eight Big Ten business schools.</p>
+      <p class="team-line">Team project, BDI 513 Data Storytelling (Track B, December 2026). Work was split evenly across phases.</p>
+    </section>
+
+    <figure class="project-figure wrap">
+      <img src="../assets/instagram-engagement-strongest-patterns.webp" alt="Chart titled Strongest patterns hold on both platforms. Dots and bars show how post types, formats and calls to action change engagement on LinkedIn and Instagram." width="1467" height="825">
+      <figcaption><span class="made-by">Team chart</span> The main comparison: each dot is an estimate, and each line is its 95% confidence interval.</figcaption>
+    </figure>
+
+    <section class="wrap facts-section" aria-labelledby="facts-title">
+      <h2 class="section-label" id="facts-title">Key facts</h2>
+      <dl class="stats">
+        <div>
+          <dt>Big Ten business schools</dt>
+          <dd class="stat-value">8</dd>
+          <dd class="stat-note">Aug 24 to Nov 10, 2026</dd>
+        </div>
+        <div>
+          <dt>LinkedIn posts</dt>
+          <dd class="stat-value">252</dd>
+          <dd class="stat-note">Original posts</dd>
+        </div>
+        <div>
+          <dt>Instagram posts</dt>
+          <dd class="stat-value">322</dd>
+          <dd class="stat-note">With topic and call-to-action coding</dd>
+        </div>
+        <div>
+          <dt>LinkedIn achievement posts</dt>
+          <dd class="stat-value">+175%</dd>
+          <dd class="stat-note">vs. event posts, adjusted</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>Goal</h2>
+        <p>The question was which content deserves a larger place in the posting mix on LinkedIn and Instagram.</p>
+
+        <h2>Data</h2>
+        <p>The study covers eight Big Ten business schools from August 24 to November 10, 2026. The engagement rate for each post is (likes + comments) divided by followers.</p>
+        <p>The cleaned file has 835 records: 507 LinkedIn and 328 Instagram. The analysis uses 252 LinkedIn original posts that have the common engagement rate, and 322 Instagram posts with topic and call-to-action coding. The models use complete, eligible posts only. Missing values are not filled with zeros.</p>
+        <p>I shared the manual data collection for LinkedIn.</p>
+
+        <h2>Approach</h2>
+        <p>The team compared posts within each school using log-rate models. The models control for school, topic, format and call to action, so a post is compared with others from the same school. The intervals are HC1 robust 95% intervals, which do not account for clustering by school.</p>
+
+        <h2>Key findings</h2>
+        <p><strong>Achievement posts stand out on LinkedIn.</strong> Compared with event posts, LinkedIn achievement posts have 175% higher engagement (95% CI +78% to +324%). Instagram's estimate is +63%, but its interval (−11% to +200%) includes zero.</p>
+        <p><strong>Carousels beat photos on both platforms.</strong> Carousels have 55% higher engagement on LinkedIn and 94% higher on Instagram, compared with photos.</p>
+        <p><strong>Research posts trail.</strong> Compared with event posts, research posts have 26% lower engagement on LinkedIn and 49% lower on Instagram.</p>
+        <p><strong>The call to action works differently by platform.</strong> On Instagram, posts with a call to action have 43% lower engagement than posts without one. On LinkedIn the gap is 4%. The difference between platforms is statistically clear (p = 0.006).</p>
+        <p><strong>Short Instagram captions do better.</strong> Captions under 30 words have 33% higher engagement than captions of 30 to 59 words. On LinkedIn, caption length and hashtags show no clear link.</p>
+        <p><strong>No posting day clearly stands out.</strong> Friday trails on both platforms (−30% on LinkedIn, −19% on Instagram), but both gaps could be chance.</p>
+        <p><strong>Faces show no clear link to engagement.</strong> About three in four posts show a face (76% on LinkedIn, 79% on Instagram). Face and no-face posts do not differ clearly on either platform.</p>
+        <p><strong>Bigger schools earn lower rates.</strong> On both platforms, schools with larger audiences have lower engagement rates (Spearman ρ = −0.79 on LinkedIn, −0.64 on Instagram). With only eight schools, this pattern needs caution.</p>
+        <p><strong>Schools differ.</strong> Kellogg and Kelley trail on both platforms. The leaders differ: WSB on LinkedIn, and Fisher and Broad on Instagram.</p>
+
+        <h2>Recommendations</h2>
+        <p><strong>LinkedIn:</strong> Post more achievement stories and carousels. Test alternatives to standalone link posts.</p>
+        <p><strong>Instagram:</strong> Post more carousels, and test short captions. Test call-to-action wording against a version with no call to action.</p>
+        <p>These patterns support experiments, not guaranteed improvements.</p>
+
+        <h2>Limits</h2>
+        <p>The study covers eight schools and a single observation window. The results show associations, not causes. It measures engagement only, not clicks or applications. 141 Instagram face labels still await visual review, so the Instagram face result is provisional.</p>
+
+        <h2>My role</h2>
+        <p>Work was split evenly across phases. I shared the manual data collection for LinkedIn, created the preliminary slide deck for the round 1 presentation, and made the charts on slides 5 to 9 of the final presentation.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-achievement.webp" alt="Bar chart of the share of posts that are achievement posts: 22% on LinkedIn and 9% on Instagram, with the adjusted lift for each platform." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Team chart</span> Achievement posts vs. event posts, by platform.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-location.webp" alt="Two bar charts of median engagement rate by school for LinkedIn and Instagram, with Kellogg and Kelley at the bottom on both." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Made by me</span> Engagement rate by school. Kellogg and Kelley trail on both platforms.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-time.webp" alt="Dot-and-line chart of the difference in engagement by posting day compared with Tuesday, for LinkedIn and Instagram. Friday trails on both." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Made by me</span> Posting day, compared with Tuesday. No day clearly stands out.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-text.webp" alt="Dot-and-line chart of caption length and hashtags compared with 30 to 59 word captions. Under-30-word Instagram captions are 33% higher and statistically significant." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Made by me</span> Caption length and hashtags. Short Instagram captions go with 33% higher engagement.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-people.webp" alt="Left: share of posts showing a face, 76% on LinkedIn and 79% on Instagram. Right: engagement for face versus no-face posts, with intervals that include zero." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Made by me</span> Faces. Most posts show a face, and faces show no clear link to engagement.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/instagram-engagement-scale.webp" alt="Two scatter plots of follower count against median engagement rate by school. Bigger schools have lower engagement rates on both platforms." width="1467" height="825" loading="lazy">
+        <figcaption><span class="made-by">Made by me</span> Scale. Schools with bigger audiences earn lower engagement rates on both platforms.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Krithi Kandury</span>
+      <a href="https://www.linkedin.com/in/krithi-kandury">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>

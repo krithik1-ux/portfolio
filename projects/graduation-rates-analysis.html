@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graduation Rates Analysis | Krithi Kandury</title>
+  <meta name="description" content="A team analysis of which institutions show both high graduation rates and strong degree output. 184 of 1,913 eligible institutions meet both top-quartile thresholds.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Krithi Kandury</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Main">
+        <ul class="nav-links" id="site-nav">
+          <li><a href="../index.html" aria-current="page">Work</a></li>
+          <li><a href="../about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="project-hero wrap">
+      <a class="back" href="../index.html#work">&larr; All work</a>
+      <span class="tag">Data project</span>
+      <h1>Graduation Rates Analysis</h1>
+      <p class="lede">Which institutions show both high graduation rates and strong degree output? 184 of 1,913 eligible institutions meet both top-quartile thresholds.</p>
+      <p class="team-line">Team project, BADM 554 Enterprise Database Management. Team 9 (DKAY): Annie Luu, Dariya Alibi, Krithi Kandury, Yichun Guo.</p>
+    </section>
+
+    <figure class="project-figure wrap">
+      <img src="../assets/graduation-rates-what-we-found.webp" alt="Slide titled 184 Institutions Qualify, with the key numbers: 184 schools meeting both thresholds, three examples, and 1,913 schools with graduation data." width="2200" height="1238">
+      <figcaption>Our key findings, from the team's final presentation.</figcaption>
+    </figure>
+
+    <section class="wrap facts-section" aria-labelledby="facts-title">
+      <h2 class="section-label" id="facts-title">Key facts</h2>
+      <dl class="stats">
+        <div>
+          <dt>Qualifying institutions</dt>
+          <dd class="stat-value">184</dd>
+          <dd class="stat-note">Meet both top-quartile thresholds</dd>
+        </div>
+        <div>
+          <dt>Institutions with graduation data</dt>
+          <dd class="stat-value">1,913</dd>
+          <dd class="stat-note">The group we analyzed</dd>
+        </div>
+        <div>
+          <dt>Institutions with degree records</dt>
+          <dd class="stat-value">2,440</dd>
+        </div>
+        <div>
+          <dt>Bachelor's degrees in the warehouse</dt>
+          <dd class="stat-value">1,974,987</dd>
+          <dd class="stat-note">Matches the IPEDS source</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>Goal</h2>
+        <p>The university provost asked which institutions show both high graduation rates and strong degree output. The answer would give the provost a set of peer institutions to compare against.</p>
+
+        <h2>Data</h2>
+        <p>The team combined four sources. Each team member contributed one:</p>
+        <ul>
+          <li><strong>IPEDS Completions (Dariya).</strong> The official federal count of degrees awarded and graduation rates for each school.</li>
+          <li><strong>College Scorecard (Annie).</strong> A second source to double-check degree counts, plus labels for each field of study.</li>
+          <li><strong>ACS Census (Krithi).</strong> State-level data on population, education levels and income, for context.</li>
+          <li><strong>HERD Survey (Yichun).</strong> Research spending for fiscal year 2024, covering 240 matched institutions.</li>
+        </ul>
+        <p>The combined warehouse has 64,728 rows. Each row is one school, one four-digit field family, bachelor's degrees and one academic year, for 2,440 schools. Degrees are for 2023–24.</p>
+
+        <h2>Approach</h2>
+        <p>I built the data warehouse, combining all four team members' Parquet files into one warehouse. I then updated it to be idempotent and rebuildable, so running the build again gives the same result.</p>
+        <p>When the two degree sources disagreed, we used the IPEDS count, the official federal source, and kept Scorecard as a cross-check. IPEDS and Scorecard gave different counts in 51,577 rows. Every fact row uses the IPEDS count.</p>
+        <p>Validation found two problems, both fixed. 21 fact rows referenced 8 field families with no label; we added their official labels, and unmatched references fell from 21 to 0. Only 240 of 2,709 schools had a valid state ID; an IPEDS HD2024 lookup raised that to 2,558, and the remaining 151 stay blank.</p>
+        <p>After the fixes, the fact table still has 64,728 rows and 1,974,987 bachelor's degrees, the same total as the IPEDS source. All fact keys are unique, and every graduation rate falls between 0 and 100. The final query returns 184 schools.</p>
+        <p>The team used Claude and ChatGPT to help write code, check documentation and review SQL queries. We checked key numbers against query outputs and revised the slide wording to match the evidence.</p>
+
+        <h2>Key findings</h2>
+        <p>184 of the 1,913 eligible institutions meet both thresholds: a graduation rate of at least 67.68% and at least 935 bachelor's degrees awarded.</p>
+        <p>Three examples from the 184: Princeton (97.6% graduation rate, 1,324 degrees), UVA (95.6%, 4,339 degrees) and Georgia Tech (94.0%, 4,576 degrees). All three have graduation rates above 94%.</p>
+        <p>527 of the 2,440 institutions with degree records had no graduation rate, which is why 1,913 remain for the analysis.</p>
+
+        <h2>Recommendations for the provost</h2>
+        <p><strong>Benchmark against peers.</strong> Use the 184 qualifying schools as the starting pool. Choose peers with similar size, institution type and mission before setting priorities.</p>
+        <p><strong>Find the biggest gaps.</strong> Compare degree output by field among similar institutions. Look into gaps alongside student demand and program capacity before allocating resources.</p>
+        <p><strong>Keep the limits in mind.</strong> Graduation rates are school-wide, not by program. Degrees are for 2023–24, while rates follow an earlier entering class. 527 schools had no rate on file.</p>
+
+        <h2>My role</h2>
+        <p>Integrator. I built the data warehouse that combined the team's four Parquet files and made it idempotent and rebuildable.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/graduation-rates-warehouse.webp" alt="Warehouse diagram showing one fact table for bachelor's degrees, linked to dimension tables for institution, field of study, credential and state." width="2200" height="1238" loading="lazy">
+        <figcaption>The warehouse: one fact table of 64,728 rows, linked to dimension tables for institution, field of study, credential and state.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Krithi Kandury</span>
+      <a href="https://www.linkedin.com/in/krithi-kandury">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+</body>
+</html>
