@@ -165,7 +165,9 @@ button:focus-visible {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: top;
   background: var(--accent-soft);
+  border-bottom: 1px solid var(--line);
 }
 
 .card-body {
@@ -247,13 +249,66 @@ button:focus-visible {
 }
 .btn-outline:hover { background: var(--accent-soft); }
 
-.project-figure { margin: 40px auto 0; }
+.project-figure { margin: 48px 0 0; }
 
 .project-figure img {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 16px;
 }
+
+.project-figure figcaption {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.facts-section { padding-top: 56px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 32px 24px;
+  margin: 0;
+}
+
+.stats > div {
+  padding-top: 14px;
+  border-top: 3px solid var(--text);
+}
+
+.stats dt {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.stats dd { margin: 0; }
+
+.stat-value {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stat-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.prose ol,
+.prose ul {
+  margin: 0 0 16px;
+  padding-left: 1.25rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+
+.prose li { margin-bottom: 10px; }
+
+.prose ul.feature-list { list-style: none; padding-left: 0; }
+.prose ul.feature-list li { padding-left: 16px; border-left: 2px solid var(--accent); margin-bottom: 16px; }
+.prose ul.feature-list strong { color: var(--text); }
 
 .prose { padding-top: 40px; padding-bottom: 112px; }
 

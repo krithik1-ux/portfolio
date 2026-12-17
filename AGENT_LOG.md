@@ -36,3 +36,29 @@ Create AGENT_LOG.md with this prompt. Open a pull request into main; don't merge
 - Only the College-Town project exists, so the home grid has one card. No placeholder cards were added.
 - Dataset credit uses the affiliation from the second version of the prompt (University of Illinois-Deloitte Foundation Center for Business Emerging Technologies).
 - The site does not state any findings from the analysis, since none were provided.
+
+## 2026-12-17: Round 2: College-Town project page
+
+### Prompt
+
+```text
+PR #1 is merged. Start a new branch from main.
+
+Improve the College-Town Home Sales page:
+- Use the attached screenshots instead of the illustration (first one on the card).
+- Add what the site answers: 10 business questions about prices, days on market and property taxes, with charts.
+- Add key features: filters, interactive map, side-by-side comparison, sortable table, dark mode, phone layout.
+- Add what I did: directed Claude Code over 11 pull requests and checked every answer against an independent calculation.
+- Add key facts: 35,442 sales, 18 cities, 11 campus areas, $410,000 median sale price.
+
+Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Replaced the SVG illustration with the attached screenshots. The first screenshot is the card image and the project page's lead image. The second (filters and map) and third (dark mode) are on the project page with captions.
+- The ten questions are copied from the project site's own question headings (`index.html` in campus-home-sale), so the wording matches the live page.
+- Key facts are the four numbers the prompt gave: 35,442 sales, 18 cities, 11 campus areas, $410,000 median sale price (valid prices, all cities).
+- Feature list follows the prompt, with filter detail taken from the project README.
+- The build note states the prompt's claims (11 pull requests, independent check) without adding numbers beyond those.
+- The data citation and collection date (March 2026) come from the project README.

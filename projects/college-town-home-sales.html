@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>College-Town Home Sales Analysis | Krithi Kandury</title>
-  <meta name="description" content="An interactive analysis of 35,442 home sales near 11 college campuses in 18 cities, built with Claude Code.">
+  <meta name="description" content="An interactive site that answers ten questions about 35,442 home sales near 11 college campus areas in 18 cities. Built with Claude Code.">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -29,7 +29,7 @@
       <a class="back" href="../index.html#work">&larr; All work</a>
       <span class="tag">Data project</span>
       <h1>College-Town Home Sales Analysis</h1>
-      <p class="lede">An interactive analysis of 35,442 home sales near 11 college campuses in 18 cities.</p>
+      <p class="lede">An interactive site that answers ten questions about 35,442 home sales near 11 college campus areas in 18 cities.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://krithik1-ux.github.io/campus-home-sale/">View live site</a>
         <a class="btn btn-outline" href="https://github.com/krithik1-ux/campus-home-sale">View repository</a>
@@ -37,16 +37,90 @@
     </section>
 
     <figure class="project-figure wrap">
-      <img src="../assets/college-town-home-sales.svg" alt="Illustration of a green bar chart with a trend line" width="1600" height="1000">
+      <img src="../assets/college-town-home-sales-overview.png" alt="Screenshot of the site: the title, four key numbers, and a bar chart of median sale price by city with Davis, CA highlighted." width="1213" height="980">
+      <figcaption>The site's first answer, with the key numbers above it.</figcaption>
     </figure>
+
+    <section class="wrap facts-section" aria-labelledby="facts-title">
+      <h2 class="section-label" id="facts-title">Key facts</h2>
+      <dl class="stats">
+        <div>
+          <dt>Sales in the file</dt>
+          <dd class="stat-value">35,442</dd>
+        </div>
+        <div>
+          <dt>Cities</dt>
+          <dd class="stat-value">18</dd>
+        </div>
+        <div>
+          <dt>Campus areas</dt>
+          <dd class="stat-value">11</dd>
+        </div>
+        <div>
+          <dt>Median sale price</dt>
+          <dd class="stat-value">$410,000</dd>
+          <dd class="stat-note">Valid prices, all cities</dd>
+        </div>
+      </dl>
+    </section>
 
     <section class="prose wrap">
       <div class="narrow">
         <h2>Overview</h2>
-        <p>College-Town Home Sales Analysis is an interactive site that analyzes 35,442 home sales near 11 college campuses in 18 cities. It was built with Claude Code.</p>
+        <p>College-Town Home Sales Analysis is an interactive site about what homes sell for near America's college campuses. Every number on the page is computed in the browser from the sales file, and the page address keeps your view, so a copied link opens the same one.</p>
+
+        <h2>Questions it answers</h2>
+        <p>Ten questions about sale prices, days on market and property taxes. Each answer has a chart.</p>
+        <ol>
+          <li>Which city has the highest median sale price?</li>
+          <li>Which city's mean sale price is furthest above its median?</li>
+          <li>Which cities change rank when prices outside the valid range are left out?</li>
+          <li>How did each campus area's median sale price change from 2024 to 2025?</li>
+          <li>Which campus area takes longest to sell, and which is fastest?</li>
+          <li>Which campus area has the highest and lowest annual tax as a share of sale price?</li>
+          <li>Which city has the lowest median sale price for homes with a chosen number of bedrooms?</li>
+          <li>Which city has the shortest median days on market in a price range?</li>
+          <li>How many sales were recorded in each month for a chosen city and year?</li>
+          <li>How far from campus are the homes that fit a budget and a bedroom count?</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/college-town-home-sales-explore.webp" alt="Screenshot of the Explore section: filter controls, a campus map with markers, and key numbers below." loading="lazy">
+        <figcaption>Explore: filters, the campus map and key numbers update together.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>Key features</h2>
+        <ul class="feature-list">
+          <li><strong>Filters.</strong> Filter by campus area, city, year of sale, bedrooms, price, distance from campus, year built, and garage, basement and fireplace.</li>
+          <li><strong>Interactive map.</strong> Click a campus marker to filter the sales by that campus.</li>
+          <li><strong>Side-by-side comparison.</strong> Compare any two campus areas or cities.</li>
+          <li><strong>Sortable table.</strong> Sort the results by any column, in either direction.</li>
+          <li><strong>Dark mode.</strong> Switch between light and dark, or follow your system setting.</li>
+          <li><strong>Phone layout.</strong> The page fits phone screens with no sideways scrolling.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <figure class="project-figure">
+        <img src="../assets/college-town-home-sales-dark-mode.png" alt="Screenshot of the site in dark mode, showing the same first answer as a bar chart." width="1182" height="1008" loading="lazy">
+        <figcaption>Dark mode, showing the first answer.</figcaption>
+      </figure>
+    </section>
+
+    <section class="prose wrap">
+      <div class="narrow">
+        <h2>How I built it</h2>
+        <p>I directed Claude Code over 11 pull requests, from the data setup through each question, the filters and map, the comparison and table, and the design. I checked every answer against an independent calculation that does not use the site's code.</p>
 
         <h2>Data</h2>
-        <p>Dataset: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies.</p>
+        <p>College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
       </div>
     </section>
   </main>
