@@ -163,7 +163,7 @@ button:focus-visible {
 
 .card img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: top;
   background: var(--accent-soft);
@@ -255,6 +255,26 @@ button:focus-visible {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 16px;
+}
+
+.team-line {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.made-by {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 4px;
+  vertical-align: 1px;
 }
 
 .project-figure figcaption {

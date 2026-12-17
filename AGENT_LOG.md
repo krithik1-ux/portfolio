@@ -62,3 +62,33 @@ Add to AGENT_LOG.md. Open a pull request into main; don't merge.
 - Feature list follows the prompt, with filter detail taken from the project README.
 - The build note states the prompt's claims (11 pull requests, independent check) without adding numbers beyond those.
 - The data citation and collection date (March 2026) come from the project README.
+
+## 2026-12-17: Round 3: Graduation Rates and Instagram Engagement project pages
+
+### Prompt
+
+```text
+PR #2 is merged. Start a new branch from main.
+
+Add two project pages from the attached PDFs:
+
+1. Graduation Rates Analysis (Data project), BADM 554 (Enterprise Database Management). Team project; work was divided among four of us. My role: integrator. I built the data warehouse, combining all four team members' Parquet files into one warehouse, and updated it to be idempotent and rebuildable.
+
+2. Instagram Engagement Analysis (Data project), BDI 513 (Data Storytelling). Team project; work was split evenly across phases. My role: I shared the manual data collection for LinkedIn, created the preliminary slide deck for the round 1 presentation, and made the charts on slides 5–9 of the final presentation.
+
+For each page: the goal, the data, the approach, key findings, my role, and the most important charts from the PDF, labeling the ones I made. Credit it as a team project. Use only what's in the PDFs and my notes above; don't make anything up. Rewrite slide bullets into short, clear paragraphs. Add a card for each on the home page.
+
+Don't add the PDFs to the repo. Add to AGENT_LOG.md. Open a pull request into main; don't merge.
+```
+
+### Decisions
+
+- Both pages were built from the two attached PDFs, which are not in the repo. Their slides were rendered to images and saved as WebP files in `assets/`.
+- Each page follows the College-Town page layout: hero, key facts, goal, data, approach, key findings, recommendations or limits, my role, and charts with captions.
+- Graduation Rates: the team credit lists the four team members from the title slide. The warehouse diagram is shown with a caption. No chart is labeled "Made by me" because the notes don't say which charts I made.
+- Instagram Engagement: the page title follows the prompt. The deck compares LinkedIn and Instagram, so the lede and summary say both.
+- Instagram charts: slides 5 to 9 (location, posting day, caption length and hashtags, faces, scale) are labeled "Made by me", as the prompt says. Slides 3 and 4 (achievement and the overall comparison) are labeled "Team chart", because the notes don't say who made them.
+- Team members for the Instagram project are not named, because the deck doesn't name them.
+- The graduation approach mentions the team's AI use (Claude and ChatGPT for code, documentation and SQL review), taken from the deck's AI attribution slide.
+- Home cards: the card image ratio changed from 16:10 to 16:9, so the wide slide images are not cropped at the sides.
+- Statistics and quotes on both pages come from the PDF slides. Nothing was added beyond the slides and the prompt's notes.
